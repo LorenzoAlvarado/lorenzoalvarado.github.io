@@ -1663,6 +1663,34 @@ h3 {
   background: rgba(245,158,11,.12);
 }
 
+.academic-resources {
+  margin-top: 48px;
+  scroll-margin-top: 110px;
+}
+
+.payroll-resource {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px 22px;
+  align-items: center;
+  min-height: auto;
+}
+
+.payroll-resource .feature-icon,
+.payroll-resource .feature-link,
+.payroll-resource p {
+  margin: 0;
+}
+
+.payroll-resource p {
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+@media (max-width: 800px) {
+  .payroll-resource { grid-template-columns: 1fr; }
+}
+
 .resource-disclaimer {
   margin-top: 42px;
   padding-top: 22px;

@@ -15,12 +15,17 @@
     {% assign spanish_url = '/es' | append: page.url %}
   {% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% unless page.english_resources %}
   <link rel="alternate" hreflang="en" href="{{ english_url | absolute_url }}">
+  {% endunless %}
   <link rel="alternate" hreflang="es" href="{{ spanish_url | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ spanish_url | absolute_url }}">
   <title>{{ page.title | default: site.title }}</title>
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="{{ '/css/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if page.extra_css %}
+  <link rel="stylesheet" href="{{ page.extra_css | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% endif %}
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   {% if page.mathjax %}
   <script>

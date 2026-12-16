@@ -1,0 +1,128 @@
+---
+layout: default
+title: Guía y calculadora de pagos – Lorenzo Alvarado
+header_title: Guía de pagos
+nav: resources
+extra_css: /es/pagos/pagos.css
+lang: es
+english_resources: true
+description: Consulta los pagos por quincena para docentes de asignatura y ayudantes de la Facultad de Ciencias, UNAM.
+---
+
+{% assign payroll_files = site.static_files | where_exp: 'file', 'file.path contains "/es/pagos/datos/"' | sort: 'name' | reverse %}
+<main class="container panel pagos" id="pagos" data-years="{% for file in payroll_files %}{% if file.extname == '.json' %}{{ file.name | remove: '.json' }} {% endif %}{% endfor %}">
+  <p><a class="btn-ghost" href="{{ '/es/resources.html' | relative_url }}#recursos-academicos">← Volver a Recursos</a></p>
+  <div class="pagos-intro">
+    <div>
+      <h2>¿Cuánto me toca esta quincena?</h2>
+      <p>Calculadora y guía para docentes de asignatura y ayudantes de la Facultad de Ciencias, UNAM.</p>
+      <p class="pagos-credit">Proyecto personal de Lorenzo Antonio Alvarado Cabrera</p>
+    </div>
+    <nav aria-label="Secciones de la guía" class="pagos-shortcuts">
+      <a class="btn-ghost" href="#mi-calculo"><i class="fas fa-calculator" aria-hidden="true"></i> Calcular</a>
+      <a class="btn-ghost" href="#calendario"><i class="fas fa-calendar-days" aria-hidden="true"></i> Calendario</a>
+      <a class="btn-ghost" href="#guia"><i class="fas fa-book-open" aria-hidden="true"></i> Cómo se calcula</a>
+    </nav>
+    <div class="pagos-downloads">
+      <a class="btn-ghost" href="descargas/Guia_de_pagos_2026.pdf" download><i class="fas fa-file-pdf" aria-hidden="true"></i> Guía PDF 2026</a>
+      <a class="btn-ghost" href="descargas/Tabla_de_pagos_2026.xlsx" download><i class="fas fa-file-excel" aria-hidden="true"></i> Excel 2026</a>
+    </div>
+  </div>
+
+  <noscript><p>Activa JavaScript para calcular. Puedes consultar la guía más abajo.</p></noscript>
+  <p id="pagos-error" class="pagos-feedback" role="status" hidden></p>
+  <div class="pagos-overview" id="mi-calculo">
+    <form id="pagos-form" class="pagos-card pagos-inputs" aria-labelledby="pagos-input-title">
+      <h3 id="pagos-input-title">Mis datos</h3>
+      <div class="pagos-fields">
+        <label>Nombramiento<select name="category" id="pagos-category"></select></label>
+        <label>Año<select name="year" id="pagos-year"></select></label>
+      </div>
+      <div class="pagos-field-label">
+        <label for="pagos-hours">Horas por semana/mes</label>
+        <button type="button" class="pagos-field-help" id="pagos-help-hours" aria-expanded="false" aria-controls="pagos-hours-tip"><span aria-hidden="true">?</span> ¿Cómo sé mis horas?</button>
+      </div>
+      <aside class="pagos-popover" id="pagos-hours-tip" hidden>
+        <p>Las horas de contrato (<em>horas/semana/mes</em>) son la <strong>mitad de los créditos</strong> de las materias que impartes en el semestre. Por ejemplo, si impartes Cálculo II (18 créditos) y Álgebra Superior I (10 créditos), tus horas son <strong>(18 + 10) / 2 = 14 horas</strong> (el límite habitual en la Facultad es de 14 horas).</p>
+        <p>También puedes verificarlo entrando en la página de la Facultad de Ciencias con tu cuenta, en la sección <strong>«Nómina»</strong> (tarda un poco en cargar). Ahí te aparecerán tus materias, los créditos y las horas asignadas.</p>
+      </aside>
+      <input id="pagos-hours" name="hours" type="number" min="0" max="15" step="0.5" inputmode="decimal" value="10" required>
+      <div class="pagos-field-label">
+        <label for="pagos-years">Años cumplidos de antigüedad</label>
+        <button type="button" class="pagos-field-help" id="pagos-help-years" aria-expanded="false" aria-controls="pagos-years-tip"><span aria-hidden="true">?</span> ¿Cómo sé mi antigüedad?</button>
+      </div>
+      <aside class="pagos-popover" id="pagos-years-tip" hidden>
+        <p>Puedes verificarlo en tu talón de pago. Debajo de tu nombre está el pequeño recuadro <strong>«ANT. ACAD. (años)»</strong>; la cantidad que aparece ahí es tu antigüedad.</p>
+      </aside>
+      <input id="pagos-years" name="years" type="number" inputmode="numeric" min="0" max="70" step="1" value="0" required>
+      <label>¿Trabajas desde enero/febrero?
+        <select name="bonus">
+          <option value="2">Sí (aguinaldo de 40 días)</option>
+          <option value="1">No, desde agosto (aguinaldo de 20 días)</option>
+        </select>
+      </label>
+      <label class="pagos-check"><input type="checkbox" name="remember"> Recordar selección en este navegador</label>
+      <button class="pagos-copy" type="button" id="pagos-share"><i class="fas fa-link" aria-hidden="true"></i> Copiar enlace de este ejemplo</button>
+      <output id="pagos-share-status" class="pagos-help" aria-live="polite"></output>
+    </form>
+
+    <section class="pagos-card pagos-current" aria-labelledby="pagos-current-title">
+      <div class="pagos-highlight" aria-live="polite">
+        <h3 id="pagos-current-title">Tu quincena</h3>
+        <p id="pagos-payment-date"></p>
+        <p id="pagos-amount" class="pagos-amount">—</p>
+        <p id="pagos-amount-note">Estimación antes de ISR y otros descuentos personales.</p>
+      </div>
+      <div class="pagos-current-body">
+        <p id="pagos-provisional" class="pagos-provisional" role="status" hidden></p>
+        <label>Consultar otra quincena<select id="pagos-quincena"></select></label>
+        <p id="pagos-next"></p>
+        <dl class="pagos-metrics">
+          <div><dt>Percepciones</dt><dd id="pagos-gross">—</dd></div>
+          <div><dt>Deducciones del modelo</dt><dd id="pagos-deductions">—</dd></div>
+        </dl>
+        <p id="pagos-payment-note" class="pagos-help"></p>
+        <a href="#talon" class="pagos-action">Ver detalles completos <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </div>
+
+  <details id="talon" class="pagos-card pagos-section">
+    <summary><i class="fas fa-receipt" aria-hidden="true"></i><span>Desglose para cotejar con tu talón<small id="pagos-stub-caption">Percepciones, descuentos y neto de la quincena</small></span></summary>
+    <div class="talon-toolbar">
+      <div class="pagos-legend" id="pagos-legend" role="group" aria-label="Qué significa cada color"></div>
+      <div class="talon-picker" role="group" aria-label="Cambiar quincena del talón">
+        <button type="button" id="pagos-prev" aria-label="Quincena anterior" disabled>‹</button>
+        <select id="pagos-stub-qna" aria-label="Quincena del talón" disabled></select>
+        <button type="button" id="pagos-next-qna" aria-label="Quincena siguiente" disabled>›</button>
+      </div>
+    </div>
+    <div class="pagos-popover" id="pagos-tooltip" role="tooltip" hidden></div>
+    <div id="pagos-lines"></div>
+  </details>
+
+  <details id="calendario" class="pagos-card pagos-section">
+    <summary><i class="fas fa-calendar-days" aria-hidden="true"></i><span>Calendario de pagos<small id="pagos-calendar-caption">Selecciona una quincena para consultar su talón.</small></span></summary>
+    <p id="pagos-projection" class="pagos-help"></p>
+    <div id="pagos-calendar"></div>
+    <p id="pagos-bonus-next" class="pagos-help"></p>
+  </details>
+
+  {% include guia-pagos.html %}
+
+  <section class="pagos-card pagos-section pagos-verify" aria-labelledby="pagos-casos">
+    <h3 id="pagos-casos">Ayúdame a verificar tu categoría</h3>
+    <p>Para comprobar estas cuentas usé mi histórico de talones de 2023 a 2026 y los de un colega. Los dos hemos sido <strong>Ayudante B con menos de cinco años de antigüedad</strong>. Así pudimos cotejar los importes de varias cargas al centavo y detectar hasta las diferencias de redondeo. En las otras categorías todavía dependo de los documentos oficiales y de estimaciones que quiero contrastar con lo que realmente se paga.</p>
+    <p>Si te encuentras en alguno de estos cuatro casos, tu ayuda me serviría para resolver las dudas que quedan.</p>
+    <ol>
+      <li><strong>Profesor de Asignatura A o B con 10 horas o más.</strong> ¿Cómo te depositan el complemento de la cláusula 39? Me interesa comparar también las cuotas de compensación en una quincena par y los aumentos de mayo (+1 %) y octubre (+1.5 % sobre febrero).</li>
+      <li><strong>Personal académico con 5 años o más de antigüedad.</strong> Quiero comprobar si al cumplir cinco años recibes el 10 % acumulado de la cláusula 46 y si esa compensación entra en el cálculo de prima vacacional, días de ajuste, aguinaldo y cláusula 60. Me ayudarían especialmente julio (13–14) y diciembre (23–24).</li>
+      <li><strong>Ayudante A.</strong> Una quincena par sirve para conocer la cuota de compensación. Con los sueldos de febrero, mayo y octubre podemos verificar los escalones salariales.</li>
+      <li><strong>Adeudos de sueldos por reducción de horas entre semestres.</strong> Si te descontaron el adeudo en varias quincenas, quisiera entender cómo calcularon cada parcialidad.</li>
+    </ol>
+    <p>Basta compartir <strong>conceptos, importes, quincena, categoría y horas</strong>. Si eliges enviar una captura, tapa antes tu nombre, RFC, CURP, número de ISSSTE, número de empleado, cuenta, folios y códigos de identificación.</p>
+    <a class="btn-ghost" href="{{ '/es/' | relative_url }}#contact"><i class="fas fa-envelope" aria-hidden="true"></i> Ir a mi sección de contacto</a>
+  </section>
+  <p><a class="btn-ghost" href="{{ '/es/resources.html' | relative_url }}#recursos-academicos">← Volver a Recursos</a></p>
+</main>
+<script type="module" src="{{ '/es/pagos/pagos.mjs' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

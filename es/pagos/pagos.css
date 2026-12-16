@@ -1,0 +1,268 @@
+.pagos {
+  --pay-ink: #18213c;
+  --pay-soft: #eef1fc;
+  --pay-border: #dce2f0;
+  --pay-deep: #222e69;
+  color: var(--pay-ink);
+}
+.pagos [id] { scroll-margin-top: 105px; }
+.pagos-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 24px; }
+.pagos-intro h2 { margin: 6px 0; font-size: clamp(1.85rem, 4vw, 2.85rem); letter-spacing: -.035em; line-height: 1.12; }
+.pagos-intro p { margin: 5px 0; }
+.pagos-credit, .pagos-help { color: #4e5870; font-size: .9rem; }
+.pagos-shortcuts, .pagos-downloads { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pagos a { color: var(--accent); text-underline-offset: 3px; }
+.pagos a:focus-visible, .pagos :is(button, input, select, summary):focus-visible { outline: 3px solid #644dce; outline-offset: 3px; }
+.pagos-overview { display: grid; grid-template-columns: 1fr 1.07fr; gap: 20px; align-items: start; }
+.pagos-card { background: var(--surface); border: 1px solid var(--pay-border); border-radius: 16px; box-shadow: var(--shadow); min-width: 0; }
+.pagos-card h3 { font-size: 1.3rem; margin: 0 0 10px; line-height: 1.25; }
+.pagos-card h4 { margin-bottom: 7px; }
+.pagos-inputs, .pagos-current-body, .pagos-section { padding: clamp(16px, 3vw, 25px); }
+.pagos-fields, .pagos-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 12px; }
+.pagos-fields > * { min-width: 0; }
+.pagos label { display: block; font-size: .92rem; font-weight: 650; }
+.pagos :is(select, input, button) { font: inherit; color: inherit; }
+.pagos :is(select, input[type=number]) { min-width: 0; font-size: 16px; min-height: 42px; margin-top: 4px; width: 100%; border: 1px solid #a7b0ca; background: #fff; border-radius: 7px; padding: 7px 9px; }
+.pagos button { min-height: 40px; border: 1px solid #a7b0ca; background: #fff; border-radius: 7px; padding: 6px 11px; cursor: pointer; }
+.pagos button:hover { background: var(--pay-soft); }
+.pagos button[aria-pressed=true] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pagos button:disabled { opacity: .6; cursor: default; }
+.pagos .pagos-check { margin: 12px 0 9px; display: flex; align-items: start; gap: 6px; font-weight: 500; }
+.pagos-check input { accent-color: var(--accent); }
+.pagos-copy { margin-top: 4px; }
+#pagos-share-status:not(:empty) { display: block; margin-top: 8px; }
+.pagos-highlight { background: linear-gradient(135deg, #222e69, var(--accent)); color: #f7f8ff; padding: clamp(18px, 4vw, 30px); border-radius: 15px 15px 0 0; }
+.pagos-highlight p { margin: 6px 0; }
+.pagos-highlight #pagos-amount-note { color: #eef1ff; font-size: .92rem; }
+.pagos-highlight .pagos-amount { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.15; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; margin: 12px 0; }
+.pagos-metrics { padding: 12px 0; border-top: 1px solid var(--pay-border); border-bottom: 1px solid var(--pay-border); }
+.pagos-metrics dt { font-size: .85rem; color: #4e5870; }
+.pagos-metrics dd { margin: 0; font-weight: 700; }
+.pagos-action { display: inline-block; font-weight: 700; }
+.pagos-section { margin-top: 20px; border-top: 4px solid var(--accent); }
+.pagos table { width: 100%; border-collapse: collapse; }
+.pagos th, .pagos td { padding: 8px; border-bottom: 1px solid var(--pay-border); text-align: left; vertical-align: top; }
+.pagos .pagos-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pagos-calendar-table thead { background: var(--pay-soft); }
+.pagos-calendar-table tr.is-current { background: #f0f3ff; }
+.pagos button.pagos-q-button { min-height: 36px; color: var(--accent); }
+.pagos-month, .pagos-mobile-label { display: none; }
+.talon-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 10px 0 15px;
+}
+.pagos-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+.talon-picker {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 5px;
+  width: 222px; max-width: 100%; margin-left: auto; color: var(--pay-deep);
+}
+.pagos .talon-picker select { margin: 0; min-height: 40px; padding: 5px 7px; font-weight: 600; }
+.pagos .talon-picker button { padding: 0; font-size: 1.5rem; line-height: 1; color: var(--accent); }
+.pagos .talon-picker button:disabled { opacity: .4; background: var(--pay-soft); }
+.pagos .evidence { display: inline-block; color: #33415e; background: #ecf0f7; font-size: .75rem; font-weight: 650; padding: 2px 7px; border-radius: 6px; }
+.pagos .evidence.talon { background: #def5e7; color: #215239; }
+.pagos .evidence.fuente { background: #e3eeff; color: #234579; }
+.pagos :is(.evidence.estimado, .evidence.pendiente) { background: #fff1d8; color: #704701; }
+.pagos-sources { margin-top: 22px; border-top: 1px solid var(--pay-border); }
+.pagos-feedback { background: #fff1d8; color: #704701; padding: 10px 14px; border-radius: 7px; }
+.pagos-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .pagos { padding-inline: 14px; padding-top: 24px; }
+  .pagos-overview { grid-template-columns: minmax(0, 1fr); }
+  .pagos-current { order: -1; }
+  .pagos-intro { margin-bottom: 16px; }
+  .pagos :is(.pagos-calendar-table, .pagos-calendar-table tbody) { display: block; }
+  .pagos-calendar-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .pagos-calendar-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--pay-border); border-radius: 8px; padding: 8px; margin-bottom: 7px; }
+  .pagos-calendar-table :is(th, td) { border: none; padding: 4px; }
+  .pagos-calendar-table td:nth-child(2) { grid-column: span 2; text-align: right; align-self: center; font-size: .87rem; }
+  .pagos-calendar-table td.pagos-number { white-space: normal; text-align: left; font-size: .87rem; }
+  .pagos-calendar-table .pagos-month { border: none; display: block; margin: 10px 0 2px; padding: 0; text-transform: capitalize; }
+  .pagos-mobile-label { display: block; font-size: .75rem; color: #4e5870; }
+}
+@media (max-width: 345px) {
+  .pagos-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+.pagos .pagos-back { display: inline-flex; align-items: center; gap: 7px; color: #495675; font-size: .9rem; text-decoration: none; padding-block: 8px; }
+.pagos .pagos-back:hover { color: var(--accent); text-decoration: underline; }
+.pagos-intro > div:first-child { flex-basis: 100%; }
+.pagos .btn-ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; font-size: .9rem; background: var(--surface); border-color: var(--pay-border); }
+.pagos .btn-ghost:hover { background: var(--pay-soft); border-color: var(--accent); }
+.pagos .fa-file-pdf { color: #b03845; }
+.pagos .fa-file-excel { color: #14714a; }
+.pagos-calendar-table thead th:nth-child(n+3) { text-align: right; }
+.pagos-calendar-table tfoot { background: var(--pay-deep); color: white; font-weight: 700; }
+.pagos-calendar-table tfoot :is(th, td) { padding-block: 14px; border: 0; }
+@media (max-width: 700px) {
+  .pagos .pagos-shortcuts, .pagos .pagos-downloads { gap: 8px; }
+  .pagos .btn-ghost { padding-inline: 9px; }
+  .pagos-calendar-table tfoot { display: block; border-radius: 9px; }
+  .pagos-calendar-table tfoot tr { display: block; border: none; padding: 12px; }
+  .pagos-calendar-table tfoot th { display: block; padding: 4px; }
+  .pagos-calendar-table tfoot td.pagos-number { display: flex; justify-content: space-between; gap: 10px; padding: 5px 4px; text-align: left; }
+  .pagos-calendar-table tfoot .pagos-mobile-label { color: #e4e9ff; font-size: .84rem; }
+}
+@media (max-width: 420px) {
+  .pagos-calendar-table tbody tr:not(.pagos-month) { grid-template-columns: auto 1fr; }
+  .pagos-calendar-table tbody td:nth-child(2) { grid-column: auto; }
+  .pagos-calendar-table tbody td.pagos-number { display: flex; justify-content: space-between; grid-column: 1 / -1; }
+}
+
+/* Formulario y ayudas */
+.pagos .pagos-provisional {
+  margin: 0 0 14px; padding: 11px 14px; font-size: .88rem; line-height: 1.5;
+  border-left: 3px solid #d4a334; background: #fff6df; color: #624600; border-radius: 8px;
+}
+.pagos-provisional strong { display: block; margin-bottom: 3px; }
+.pagos-inputs { display: grid; grid-template-columns: minmax(0,1fr); gap: 13px; }
+.pagos-inputs h3, .pagos-inputs .pagos-fields, .pagos-inputs .pagos-check { margin: 0; }
+.pagos-inputs .pagos-fields { grid-template-columns: minmax(0, 1.6fr) minmax(90px, 1fr); }
+.pagos-inputs .pagos-field-label { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; margin-bottom: -12px; }
+.pagos button.pagos-field-help {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 29px;
+  padding: 2px 4px; color: var(--accent); border: none; font-size: .84rem; font-weight: 600;
+}
+.pagos-field-help span {
+  border: 1px solid currentColor; border-radius: 50%; width: 18px; height: 18px;
+  display: grid; place-content: center; font-size: .78rem;
+}
+.pagos .pagos-copy { color: var(--accent); border-color: var(--pay-border); font-weight: 600; margin: 0; }
+.pagos .pagos-copy i { margin-right: 5px; }
+.pagos .pagos-popover {
+  position: fixed; z-index: 1100; width: min(360px, calc(100vw - 24px)); overflow-y: auto;
+  padding: 14px 16px; color: var(--pay-ink); background: white; border: 1px solid var(--pay-border);
+  border-radius: 12px; box-shadow: 0 12px 32px rgba(24,33,60,.19); font-size: .9rem; line-height: 1.55;
+  text-align: left; font-weight: 400;
+}
+.pagos-popover p { margin: 0; }
+.pagos-popover p + p { margin-top: .7rem; }
+#pagos-tooltip { width: min(278px, calc(100vw - 24px)); font-size: .84rem; }
+.pagos [hidden], .pagos output:empty, .pagos p:empty { display: none; }
+
+/* Navegación por secciones */
+.pagos summary { cursor: pointer; list-style: none; color: var(--pay-deep); font-weight: 650; }
+.pagos summary::-webkit-details-marker { display: none; }
+.pagos summary::after {
+  content: ""; width: 8px; height: 8px; border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent); transform: rotate(45deg); justify-self: end;
+  margin: 0 5px 4px 2px; transition: transform .18s ease;
+}
+.pagos details[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.pagos details.pagos-section { padding-block: 0; }
+.pagos details.pagos-section[open] { padding-bottom: clamp(14px,3vw,25px); }
+.pagos-section > summary {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+  gap: 14px; padding-block: 19px; font-size: 1.15rem; line-height: 1.28;
+}
+.pagos-section > summary > i {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  color: var(--accent); background: var(--pay-soft); border-radius: 12px;
+}
+.pagos summary small { display: block; color: #53617b; font-size: .88rem; font-weight: 400; margin-top: 4px; }
+.pagos-section[open] > summary { border-bottom: 1px solid var(--pay-border); margin-bottom: 16px; }
+.pagos summary:hover { color: var(--accent); }
+.pagos-verify ol { padding-left: 1.4em; }
+.pagos-verify li { padding-left: .3em; margin-block: .75em; }
+.pagos-verify li::marker { color: var(--accent); font-weight: 700; }
+
+/* Recibo */
+.pagos button.evidence {
+  min-height: 24px; padding: 3px 8px; border: 0; border-radius: 20px;
+  line-height: 1.25; cursor: help; max-width: 100%; white-space: normal;
+}
+.pagos button.evidence.pendiente { color: #803641; background: #fbe6e9; }
+.pagos button.evidence:hover, .pagos button.evidence[aria-expanded=true] { box-shadow: inset 0 0 0 1px currentColor; }
+.pagos-legend button.evidence { min-height: 32px; padding: 5px 11px; }
+.receipt-frame { border: 1px solid var(--pay-border); border-radius: 12px; overflow: hidden; }
+.receipt-panel { display: flex; flex-direction: column; min-width: 0; }
+.pagos .receipt-table { table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.pagos .receipt-table :is(th,td) { padding: 9px 12px; font-size: .79rem; line-height: 1.4; vertical-align: middle; }
+.pagos .receipt-table thead th { background: var(--pay-deep); color: white; font-size: .78rem; letter-spacing: .055em; }
+.pagos .receipt-table thead th:last-child { width: 112px; text-align: right; }
+.pagos .receipt-table .receipt-group { font-size: .72rem; letter-spacing: .035em; background: var(--pay-soft); color: var(--pay-deep); }
+.pagos .receipt-table a { display: block; color: var(--pay-ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.pagos .receipt-table a:hover { color: var(--accent); text-decoration: underline; }
+.pagos .receipt-table button.evidence { font-size: .68rem; margin-top: 4px; }
+.pagos .receipt-table .receipt-amount { font-size: .9rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.pagos .receipt-table .receipt-isr :is(a,td) { font-weight: 400; color: #596278; font-style: italic; font-size: .78rem; }
+.pagos .receipt-table .receipt-note { background: #fffbf1; }
+.pagos .receipt-table .receipt-note td { font-size: .82rem; }
+.receipt-total, .receipt-net {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 10px;
+  padding: 14px 12px; font-size: .78rem; font-weight: 700; color: var(--pay-deep);
+  background: var(--pay-soft); margin-top: auto; font-variant-numeric: tabular-nums;
+}
+.receipt-total strong, .receipt-net strong { font-size: 1rem; margin-left: auto; }
+.receipt-net { margin: 12px 0 0 auto; border-radius: 11px; color: white; background: var(--pay-deep); padding: 16px; }
+.receipt-net strong { font-size: 1.26rem; }
+.receipt-holiday {
+  margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+  background: #f6f8fc; border: 1px solid var(--pay-border);
+  font-size: .89rem; line-height: 1.5; font-variant-numeric: tabular-nums;
+}
+.holiday-heading, .holiday-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.holiday-heading a { font-weight: 650; }
+.holiday-detail { margin-top: 6px; color: var(--pay-deep); }
+.holiday-detail span:first-child { color: #4e5870; }
+@media (min-width: 768px) {
+  .receipt-frame { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .receipt-panel + .receipt-panel { border-left: 1px solid var(--pay-border); }
+  .receipt-net { width: 50%; }
+}
+@media (min-width: 768px) and (max-width: 920px) {
+  .pagos .receipt-table :is(th,td) { padding-inline: 8px; }
+  .pagos .receipt-table thead th:last-child { width: 100px; }
+  .receipt-total { font-size: .7rem; min-height: 68px; }
+}
+
+/* Guía */
+.guide-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.guide-text { max-width: 820px; margin: 20px auto 0; line-height: 1.65; overflow-wrap: anywhere; }
+.guide-text h4 { font-size: 1.08rem; margin: 22px 0 8px; color: var(--pay-deep); }
+.guide-definitions { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; background: #f6f8fc; border-radius: 10px; padding: 14px; }
+.guide-definitions dt { font-weight: 700; color: var(--accent); }
+.guide-definitions dd { margin: 0; }
+.guide-text details { border-top: 1px solid var(--pay-border); padding-inline: 4px; }
+.guide-text summary { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; padding: 13px 0; line-height: 1.36; }
+.guide-text summary small { grid-column: 1; }
+.guide-text summary::after { grid-area: 1 / 2 / 2 / 3; }
+#guia details[open] {
+  padding: 2px 18px 12px; margin-block: 10px; border-top: 1px solid transparent;
+  border-left: 4px solid var(--accent); border-radius: 10px; background: var(--pay-soft);
+}
+.guide-text details p { margin: 8px 0 14px; }
+.guide-text table { background: white; font-size: .93rem; font-variant-numeric: tabular-nums; }
+.guide-text table :is(thead,tfoot) { color: var(--pay-deep); font-weight: 700; }
+.guide-text table :is(th,td):last-child { text-align: right; }
+.guide-text table + p { padding-top: 6px; }
+.guide-text :is(.example,.formula,.warning,.observation) { padding: 12px 15px; border-radius: 9px; }
+.guide-text .formula { background: white; color: var(--pay-deep); text-align: center; font-weight: 600; }
+.guide-text .example { background: #e1f5eb; color: #174936; }
+.guide-text .observation { background: #fff4d9; color: #60450c; }
+.guide-text .warning { background: #ffebed; color: #792a37; }
+.guide-text .pagos-back { margin-top: 10px; }
+@media (max-width: 550px) {
+  .pagos-section > summary { gap: 9px; font-size: 1rem; }
+  .pagos-section > summary > i { width: 32px; height: 32px; }
+  .pagos summary small { font-size: .8rem; }
+  .pagos .receipt-table :is(th,td) { padding: 8px; font-size: .75rem; }
+  .pagos .receipt-table thead th:last-child { width: 97px; }
+  .pagos .receipt-table .receipt-amount { font-size: .82rem; }
+  .pagos-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .talon-picker { width: 100%; }
+  .holiday-detail { flex-direction: column; align-items: flex-start; }
+  .pagos-legend button.evidence { padding: 5px; font-size: .72rem; }
+  .guide-text { font-size: .94rem; }
+  .guide-definitions { display: block; }
+  .guide-definitions dd + dt { margin-top: 8px; }
+  #guia details[open] { padding-inline: 10px; }
+  .guide-text table :is(th,td) { padding: 5px; font-size: .79rem; line-height: 1.4; }
+  .guide-text :is(.example,.formula,.warning,.observation) { padding: 10px; }
+}
+@media (max-width: 380px) {
+  .pagos-inputs .pagos-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagos summary::after { transition: none; }
+}

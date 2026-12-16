@@ -3,6 +3,10 @@
   {% assign language_url = page.url | remove_first: '/es' %}
   {% assign language_label = 'EN' %}
   {% assign language_title = 'View in English' %}
+  {% if page.english_resources %}
+    {% assign language_url = '/resources.html#academic-resources' %}
+    {% assign language_title = 'Academic resources in English' %}
+  {% endif %}
   {% assign nav_label = 'Navegación principal' %}
   {% assign open_menu_label = 'Abrir menú de navegación' %}
   {% assign menu_text = 'Menú' %}

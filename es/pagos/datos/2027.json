@@ -1,0 +1,189 @@
+{
+  "year": 2027,
+  "provisionalFromQna": 4,
+  "datesConfirmedThroughQna": 2,
+  "periods": [
+    {
+      "start": 1,
+      "label": "Cierre de 2026 (2027 preliminar desde QNA 04)"
+    }
+  ],
+  "categories": {
+    "profA": {
+      "name": "Prof. Asig. A",
+      "code": "D-4100",
+      "professor": true,
+      "salary": [
+        55618
+      ],
+      "recognition": [
+        8062,
+        8062
+      ],
+      "material": 1500
+    },
+    "profB": {
+      "name": "Prof. Asig. B",
+      "code": "D-4200",
+      "professor": true,
+      "salary": [
+        63226
+      ],
+      "recognition": [
+        9164,
+        9164
+      ],
+      "material": 1610
+    },
+    "ayudA": {
+      "name": "Ayte. Prof. A",
+      "code": "D-1200",
+      "professor": false,
+      "salary": [
+        42256
+      ],
+      "recognition": [
+        5798,
+        5798
+      ],
+      "material": 1070
+    },
+    "ayudB": {
+      "name": "Ayte. Prof. B",
+      "code": "D-1300",
+      "professor": false,
+      "salary": [
+        47092
+      ],
+      "recognition": [
+        6452,
+        6452
+      ],
+      "material": 1190,
+      "verified": true,
+      "compensation": [
+        1958,
+        1958
+      ],
+      "compensationRetro": 0
+    }
+  },
+  "hoursSwitchQna": 15,
+  "rateChangeQna": null,
+  "complement": {
+    "rates": [
+      1300,
+      1300
+    ],
+    "minHours": 10
+  },
+  "support": {
+    "semester": [
+      304928,
+      304928
+    ],
+    "installments": 12,
+    "maxHours": 19.5
+  },
+  "adjustmentQna": 13,
+  "vacationQnas": [
+    13,
+    23
+  ],
+  "vacationDays": 20,
+  "vacationBasisPoints": 6000,
+  "seniority": {
+    "minYears": 5,
+    "firstTierYears": 20,
+    "basisPoints": [
+      200,
+      250
+    ]
+  },
+  "bonus": {
+    "qna": 23,
+    "firstQna": 1,
+    "halfDays": [
+      0,
+      10,
+      20
+    ]
+  },
+  "books": {
+    "qna": 5,
+    "rates": [
+      63300,
+      126600
+    ],
+    "threshold": 20
+  },
+  "teacherVoucher": {
+    "qna": 9,
+    "net": 115800
+  },
+  "pantry": {
+    "evenNet": 192800,
+    "extraQna": 23,
+    "extra": 192800,
+    "deduction": 1
+  },
+  "insurance": 174,
+  "issste": [
+    [
+      "SEGURO DE SALUD (ACTIVOS)",
+      220
+    ],
+    [
+      "SEGURO DE SALUD (PENSIONADOS)",
+      50
+    ],
+    [
+      "SEGURO DE INVALIDEZ Y VIDA",
+      50
+    ],
+    [
+      "SERVICIOS SOCIALES Y CULTURALES",
+      40
+    ],
+    [
+      "SEGURO DE RETIRO, CESANTÍA Y VEJEZ",
+      490
+    ]
+  ],
+  "isssteDenominator": 8000,
+  "holidays": [],
+  "payments": [
+    "01-08",
+    "01-25",
+    "02-10",
+    "02-25",
+    "03-10",
+    "03-25",
+    "04-09",
+    "04-23",
+    "05-10",
+    "05-25",
+    "06-10",
+    "06-25",
+    "07-02",
+    null,
+    "08-10",
+    "08-25",
+    "09-10",
+    "09-24",
+    "10-08",
+    "10-25",
+    "11-10",
+    "11-25",
+    "12-10",
+    null
+  ],
+  "nextBonusDate": "2028-01-10",
+  "sources": {
+    "calendar": "https://www.personal.unam.mx/Docs/Calendario/calpagonom2026.pdf",
+    "cct": "https://dgapa.unam.mx/images/papiit/normatividad/2025_2027_contrato_colectivo_trabajo.pdf",
+    "dgapa": "https://dgapa.unam.mx/images/papime/normatividad/2026_politicas_normas_operacion_presupuestal.pdf#page=201",
+    "dgp": "https://www.plataformatransparencia.unam.mx/archivos/repositorio/SADM/2026/tabfeb2026/tabacafeb2026.pdf",
+    "issste": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISSSTE.pdf"
+  }
+}
