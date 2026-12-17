@@ -69,7 +69,6 @@
 @media (max-width: 700px) {
   .pagos { padding-inline: 14px; padding-top: 24px; }
   .pagos-overview { grid-template-columns: minmax(0, 1fr); }
-  .pagos-current { order: -1; }
   .pagos-intro { margin-bottom: 16px; }
   .pagos :is(.pagos-calendar-table, .pagos-calendar-table tbody) { display: block; }
   .pagos-calendar-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
